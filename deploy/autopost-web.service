@@ -1,0 +1,17 @@
+[Unit]
+Description=Autopost static web server
+After=network.target
+[Service]
+User=autopost
+Group=autopost
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+ExecStart=/usr/sbin/nginx -c /opt/autopost/nginx.conf -g 'daemon off;'
+ExecReload=/usr/sbin/nginx -c /opt/autopost/nginx.conf -s reload
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/autopost/nginx
+[Install]
+WantedBy=multi-user.target
