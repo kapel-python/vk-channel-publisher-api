@@ -1,0 +1,9 @@
+[Unit]
+Description=Generate RSS posts periodically (disabled until approved)
+[Timer]
+OnBootSec=170min
+OnUnitActiveSec=170min
+RandomizedDelaySec=20m
+Persistent=true
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,18 @@
+[Unit]
+Description=Generate an RSS image post
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+User=autopost
+Group=autopost
+WorkingDirectory=/opt/autopost
+Environment=PLAYWRIGHT_BROWSERS_PATH=/opt/autopost/browsers
+ExecStart=/opt/autopost/.venv/bin/python /opt/autopost/autopost.py once
+ExecStartPost=/opt/autopost/.venv/bin/python /opt/autopost/autopost.py cleanup
+StandardOutput=append:/var/log/autopost.log
+StandardError=append:/var/log/autopost.log
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/autopost /var/www/autopost /var/log/autopost.log

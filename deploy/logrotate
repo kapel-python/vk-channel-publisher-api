@@ -1,0 +1,8 @@
+/var/log/autopost.log {
+    weekly
+    rotate 8
+    missingok
+    notifempty
+    copytruncate
+    compress
+}
